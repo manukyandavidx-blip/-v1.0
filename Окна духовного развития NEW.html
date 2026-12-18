@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Окна духовного развития</title>
+<meta name="claude:search" content="Интерактивный график суммы циклов (жизнь, год, лунный месяц, кали-юга, культурные эпохи) по дате рождения: показывает пики, спады и окна духовного развития. Работает на телефоне: масштаб двумя пальцами, подсказка по касанию. Есть время и место рождения, асцендент, дома, знаки Солнца и Луны, реальные положения Юпитера, Сатурна и Урана прямо в графике, а также асцендент и дома. Похоже на биоритмы в антропософском духе.">
+<style>
+:root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mut:#898781;--ln:#e1e0d9;--ax:#a8a79f;--card:#fff;--bd:rgba(11,11,11,.14);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--ln:#2c2c2a;--ax:#5a5955;--card:#1d1d1c;--bd:rgba(255,255,255,.14);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151515;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--ln:#2c2c2a;--ax:#5a5955;--card:#1d1d1c;--bd:rgba(255,255,255,.14);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}h2{font-size:15px;font-weight:500;margin:0 0 8px}
+p.n{margin:0 0 12px;color:var(--ink2);font-size:13px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:14px}
+.f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+input{width:120px}input[type=number]{width:84px}.pr{display:flex;gap:4px}.pr select{width:128px}
+button{cursor:pointer;padding:8px 12px;min-height:40px}button:hover{border-color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.cw{position:relative}canvas{display:block;width:100%}
+#ov{position:absolute;left:0;top:0;touch-action:pan-y;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;display:none;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#tip b{font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;padding:8px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}.row b{font-weight:500;font-size:14px;width:140px;padding-bottom:6px}
+.row small{flex-basis:100%;color:var(--mut);font-size:11px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:4px 6px;border-top:1px solid var(--bd)}th{font-weight:500;color:var(--ink2);border-top:0}
+tr[data-i]{cursor:pointer}tr[data-i]:hover{background:var(--bg)}
+.hi{color:#1baf7a}.lo{color:#e34948}.past{color:var(--mut)}
+.lg{font-size:12px;color:var(--ink2);margin-top:6px}
+details.box summary{cursor:pointer;list-style:none}details.box summary::-webkit-details-marker{display:none}
+#now{font-size:13px;line-height:1.6;margin:0 0 10px}
+.hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;font-size:13px;margin-top:6px}
+@media(max-width:600px){.row b{width:100%}input{width:100%}input[type=number]{width:100%}.pr select{width:46%}.pr input{width:50%}label{flex:1 1 140px}.bar button{flex:1 1 auto}}
+</style></head><body><main>
+<h1>Окна духовного развития</h1>
+<p class="n">Модель, а не измерение. Ось вверх: ближе к духу (пик духовности). Ось вниз: глубже в материю (дно духовности, пик материализма). Циклы складываются в одну кривую. Тип точки (пик, дно или нуль) и её положение задаются в таблице ниже.</p>
+<div class="box"><div class="f">
+<label>дата рождения<input type="date" id="bd"></label>
+<label>время рождения<input type="time" id="bt"></label>
+<label>часовой пояс, UTC±<input type="number" step="0.5" id="tz" placeholder="авто"></label>
+<label>город<select id="pl"><option value="">— выбрать —</option></select></label>
+<label>широта<input type="text" inputmode="decimal" id="la" placeholder="40.18"></label>
+<label>долгота<input type="text" inputmode="decimal" id="lo" placeholder="44.51"></label>
+<a id="gm" target="_blank" rel="noopener" style="font-size:14px;padding-bottom:10px">найти на Google Картах ↗</a>
+<label>порог окна, % от максимума<input type="number" step="1" id="thr" value="85"></label></div><div class="lg" style="margin-top:8px">Место: выберите город или откройте Google Карты, найдите точку, нажмите на неё и вставьте скопированные координаты (например 40.1792, 44.4991) в поле «широта». Пояс введите на момент рождения, с учётом летнего и советского времени: при выборе города подставляется только современный зимний пояс.</div></div><div class="box" id="ast" style="display:none"></div>
+<div class="box">
+<div id="now"></div><div class="bar"><button id="zi">+</button><button id="zo">−</button><button data-sp="all">Всё</button><button data-sp="3652.5">10 лет</button><button data-sp="365.25">1 год</button><button data-sp="30">1 месяц</button><button data-sp="1">1 день</button><button data-sp="0.0416667">1 час</button><button data-sp="0.00347222">5 минут</button>
+<span class="lg" style="margin:0 0 0 6px">мышь: колесо — масштаб, перетаскивание — сдвиг, двойной клик — сброс. Телефон: касание — значения, два пальца — масштаб, один палец — сдвиг</span></div>
+<div class="cw" id="cw"><canvas id="cv" role="img" aria-label="График суммы циклов по возрасту: вверх — пик духовности, вниз — дно, с масштабированием и подсказкой при наведении"></canvas><canvas id="ov"></canvas><div id="tip"></div></div>
+<div class="lg"><span class="hi">●</span> высшие точки · <span class="lo">●</span> низшие точки · зелёная заливка — окна · пунктир — сегодня · линия — волны, различимые в этом масштабе, полоса — размах более быстрых. Время условное (местное, от полуночи даты рождения).</div></div>
+<div class="g">
+<div class="box"><h2>Ближайшие окна</h2><div id="wins"></div></div>
+<div class="box"><h2>Высшие точки</h2><div id="his"></div></div>
+<div class="box"><h2>Низшие точки</h2><div id="los"></div></div></div>
+<div class="lg" style="margin:-4px 0 12px">Клик по строке в таблице приближает график к этой дате.</div>
+<details class="box"><summary><h2 style="display:inline">Циклы и веса: нажмите, чтобы настроить ▾</h2></summary>
+<div class="lg">Тип точки: пик духовности, дно духовности или нуль на подъёме. Якорь — год н. э. (отрицательный — до н. э.), возраст или час суток. Вес 0 выключает цикл. Веса 0,5 стоят у циклов, для которых в источниках нет ясной опоры: это предположения.</div>
+<div id="waves"></div></details>
+</main>
+<script>
+const $=s=>document.querySelector(s),DAY=864e5,TP=2*Math.PI,YRD=365.25,LIFE=90*YRD;
+const PH={peak:0,bottom:Math.PI,zero:-Math.PI/2};
+const WV=[
+{n:'Платоновский год',P:25920,w:.5,m:'cal',k:'bottom',A:33,t:'предположение: дно у Голгофы, поворотной точки (GA 104)'},
+{n:'Культурная эпоха',P:2160,w:.5,m:'cal',k:'bottom',A:333,t:'предположение: поворот в IV веке (GA 204), дно также в 2493'},
+{n:'Кали-юга',P:10000,w:1,m:'cal',k:'zero',A:1899,t:'ваша схема: 3101 до н. э. — ноль, 601 до н. э. — дно, 1899 — ноль, дальше подъём (пик 4399). Штайнер называет глубочайшей точкой материализма середину XIX века (GA 204)'},
+{n:'Эпоха Михаила',P:708,w:.5,m:'cal',k:'zero',A:1879,t:'предположение: полуволна 1879–2233, пик 2056 (GA 346)'},
+{n:'Жизнь',P:72,w:1,m:'age',k:'peak',A:0,t:'пик в 0 и 72 года, дно в 36: середина жизни, пик телесных сил (GA 176)'},
+{n:'Лунные узлы',P:18.613,w:.5,m:'age',k:'peak',A:0,t:'предположение: пики в 0, 18,6, 37,2…'},
+{n:'Юпитер (астрология)',P:11.862,w:.5,m:'pl',pl:'J',k:'peak',A:0,t:'реальное положение Юпитера (по эфемеридам, с ретроградностью): соединение с натальным Юпитером тянет к духу, оппозиция — к материи. Соглашение: Юпитер — расширение, вера, смысл'},
+{n:'Сатурн (астрология)',P:29.457,w:-.5,m:'pl',pl:'S',k:'peak',A:0,t:'реальное положение Сатурна: соединение с натальным Сатурном («возвращение» около 29,5 и 59 лет) тянет к материи, оппозиция — к духу. Соглашение: Сатурн — кристаллизация, заземление; вес отрицательный, чтобы поменять знак, поставьте положительный'},
+{n:'Уран (астрология)',P:84.01,w:.5,m:'pl',pl:'U',k:'peak',A:0,t:'реальное положение Урана: соединение с натальным Ураном (84 года) — пробуждение, к духу; оппозиция около 42 — к материи. Соглашение'},
+{n:'Марс (астрология)',P:1.881,w:0,m:'pl',pl:'M',k:'peak',A:0,t:'по умолчанию выключено: реальное положение Марса, соединение с натальным Марсом каждые 1,9 года; добавляет частые колебания'},
+{n:'7-летний ритм',P:7,w:.5,m:'age',k:'peak',A:0,t:'предположение: пики на рубежах 7, 14, 21…'},
+{n:'Год',P:1,w:1,m:'cal',k:'peak',A:.98,t:'пик у Рождества (≈25 декабря), дно в середине лета: душа Земли внутри Земли зимой (GA 223)'},
+{n:'Лунный месяц',P:29.530589,w:1,m:'moon',k:'peak',A:0,t:'новолуние — пик духовности: Луна присутствует невидимо, «более духовно», а силы новолуния строят внутреннюю сторону эфирного тела; полнолуние (физический свет) — дно (GA 233a, 21 апреля 1924). Реальные фазы Луны, период 29,53 суток'},
+{n:'Сутки по дому Солнца',P:1,w:.5,m:'hs',k:'peak',A:0,t:'асцендент и дома места рождения: Солнце под горизонтом (дома 1–6) — к духу, над горизонтом (7–12) — к материи; пик около полуночи. Работает, когда указаны время и место рождения, и заменяет «Сутки». Равные дома'},
+{n:'Планеты в натальных домах',P:12,w:.5,m:'ph',k:'peak',A:0,t:'Юпитер, Сатурн и Уран относительно натального горизонта: под горизонтом (дома 1–6) — к духу, над (7–12) — к материи; работает при времени и месте рождения. Соглашение по принципу «скрытое — к духу»'},
+{n:'Сутки',P:1,w:.5,m:'day',k:'peak',A:4,t:'предположение: пик в заданный час, дно через 12 часов. Выключается, когда указаны время и место рождения (вместо неё «Сутки по дому Солнца»)'}];
+const KS=[['peak','пик духовности'],['bottom','дно духовности'],['zero','нуль ↑']];
+const MS=[['cal','год н. э.'],['age','возраст']];
+const we=$('#waves');
+WV.forEach(w=>{const r=document.createElement('div');r.className='row';const d=['day','moon','pl','hs','ph'].includes(w.m);
+r.innerHTML='<b>'+w.n+'</b><label>вес<input type="number" step="0.1" class="w" value="'+w.w+'"></label><label>период, лет<input type="number" step="any" min="0" class="P" value="'+(d?'':w.P)+'"'+(d?' disabled placeholder="'+(w.m=='day'?'24 ч':w.m=='hs'?'сутки':w.m=='moon'?'29,53 сут':'эфемериды')+'"':'')+'></label><label>тип точки<select class="k">'+KS.map(k=>'<option value="'+k[0]+'"'+(k[0]==w.k?' selected':'')+'>'+k[1]+'</option>').join('')+'</select></label><label>якорь'+(w.m=='day'?', час':w.m=='moon'?', дни':['pl','hs','ph'].includes(w.m)?', °':'')+'<span class="pr">'+(d?'':'<select class="m">'+MS.map(k=>'<option value="'+k[0]+'"'+(k[0]==w.m?' selected':'')+'>'+k[1]+'</option>').join('')+'</select>')+'<input type="number" step="any" class="A" value="'+w.A+'"></span></label><small>'+w.t+'</small>';
+r.addEventListener('input',()=>{w.w=+r.querySelector('.w').value||0;if(!d){w.P=+r.querySelector('.P').value||0;w.m=r.querySelector('.m').value}w.k=r.querySelector('.k').value;w.A=+r.querySelector('.A').value||0;calc()});we.appendChild(r)});
+let B=0,BL=0,Bu=0,GEO=null,ASCn=0,ST=null,V0=0,V1=LIFE,M=null,drag=null;
+const NM0=Date.UTC(2000,0,6,18,14),TZ=new Date().getTimezoneOffset()*6e4;
+const SG=['Козерог','Водолей','Рыбы','Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец'];
+const sunS=d=>{const m=d.getUTCMonth()+1,k=d.getUTCDate(),c=[20,19,21,20,21,21,23,23,23,23,22,22];return SG[k<c[m-1]?(m+11)%12:m%12]};
+const moonP=t=>{let a=((B+t*DAY+TZ-NM0)/DAY)%29.530589;if(a<0)a+=29.530589;return['новолуние','молодая','1-я четверть','прибывающая','полнолуние','убывающая','2-я четверть','старая'][Math.floor(a/29.530589*8+.5)%8]};
+const xc=(w,t)=>w.m=='age'?t/YRD:w.m=='cal'?1970+(B+t*DAY)/DAY/YRD:w.m=='moon'?(B+t*DAY+TZ-NM0)/DAY:(((BL+t*DAY)/DAY)%1)*24;
+const EL={E:[100.46457166,35999.37306329,102.93768193,.32327364,.01671123,1.00000261],J:[34.39644051,3034.74612775,14.72847983,.21252668,.04838624,5.202887],S:[49.95424423,1222.49362201,92.59887831,-.41897216,.05386179,9.53667594],U:[313.23810451,428.48202785,170.9542763,.40805281,.04725744,19.18916464],M:[-4.55343205,19140.30268499,-23.94362959,.44441088,.0933941,1.52371034]};
+const hel=(p,T)=>{const w=p[2]+p[3]*T,M=(p[0]+p[1]*T-w)*Math.PI/180,e=p[4],nu=M+(2*e-e*e*e/4)*Math.sin(M)+1.25*e*e*Math.sin(2*M),r=p[5]*(1-e*e)/(1+e*Math.cos(nu)),l=w*Math.PI/180+nu;return[r*Math.cos(l),r*Math.sin(l)]};
+const plon=(k,t)=>{const T=((B+t*DAY+TZ)/DAY+2440587.5-2451545)/36525,a=hel(EL[k],T),b=hel(EL.E,T);return Math.atan2(a[1]-b[1],a[0]-b[0])*180/Math.PI};
+const sunL=T=>{const M=(357.52911+35999.05029*T)*Math.PI/180;return 280.46646+36000.76983*T+(1.914602-.004817*T)*Math.sin(M)+.019993*Math.sin(2*M)};
+const ascL=U=>{const d=U/864e5+2440587.5-2451545,T=d/36525,R=(280.46061837+360.98564736629*d+GEO.lo)*Math.PI/180,e=(23.439291-.0130042*T)*Math.PI/180;return Math.atan2(Math.cos(R),-(Math.sin(R)*Math.cos(e)+Math.tan(GEO.la*Math.PI/180)*Math.sin(e)))*180/Math.PI};
+const cw=(w,t)=>{const m=w.m;if(m=='pl')return w.w*Math.cos((plon(w.pl,t)-w.nat-w.A)*Math.PI/180+PH[w.k]);
+if(m=='hs'){const U=B+t*DAY+TZ;return w.w*Math.cos((sunL((U/864e5+2440587.5-2451545)/36525)-ascL(U)-90-w.A)*Math.PI/180+PH[w.k])}
+if(m=='ph'){const a=ASCn+90+w.A;let s=0;for(const k of ['J','S','U'])s+=Math.cos((plon(k,t)-a)*Math.PI/180+PH[w.k]);return w.w*s/3}
+return w.w*Math.cos(TP*(xc(w,t)-w.A)/(m=='day'?24:w.P)+PH[w.k])};
+const fs=(L,t)=>{let s=0;for(let j=0;j<L.length;j++)s+=cw(L[j],t);return s};
+const pad=n=>String(n).padStart(2,'0');
+const dt=t=>new Date(B+t*DAY);
+const fd=t=>{const d=dt(t);return pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear()};
+const ft=t=>{const d=dt(t);return fd(t)+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds())};
+const ZN=['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы'],rd=Math.PI/180,m360=x=>((x%360)+360)%360,zs=l=>ZN[Math.floor(m360(l)/30)]+' '+(m360(l)%30).toFixed(1)+'°';
+function astro(U,la,lo){const d=U/864e5+2440587.5-2451545,T=d/36525,S=x=>Math.sin(x*rd),M1=357.52911+35999.05029*T;
+const sun=m360(280.46646+36000.76983*T+(1.914602-.004817*T)*S(M1)+.019993*S(2*M1)+.000289*S(3*M1));
+const D=297.8501921+445267.1114034*T,Mm=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T;
+const moon=m360(218.3164477+481267.88123421*T+6.288774*S(Mp)+1.274027*S(2*D-Mp)+.658314*S(2*D)+.213618*S(2*Mp)-.185116*S(Mm)-.114332*S(2*F));
+const o={sun,moon,asc:null,mc:null};
+if(la!=null){const R=m360(280.46061837+360.98564736629*d+.000387933*T*T+lo)*rd,e=(23.439291-.0130042*T)*rd;
+o.mc=m360(Math.atan2(Math.sin(R),Math.cos(R)*Math.cos(e))/rd);
+o.asc=m360(Math.atan2(Math.cos(R),-(Math.sin(R)*Math.cos(e)+Math.tan(la*rd)*Math.sin(e)))/rd)}
+return o}
+function showAst(){const bx=$('#ast');if(!ST){bx.style.display='none';return}
+const la=parseFloat(String($('#la').value).replace(',','.')),lo=parseFloat(String($('#lo').value).replace(',','.')),hasT=!!$('#bt').value,ok=isFinite(la)&&isFinite(lo)&&Math.abs(la)<=66&&Math.abs(lo)<=180,o=astro(Bu,ok?la:null,lo),hs=l=>o.asc==null?'':', дом '+(Math.floor(m360(l-o.asc)/30)+1);
+let h='<h2>Астрология рождения</h2><div class="lg" style="margin:0">Тропический зодиак, равные дома от асцендента.'+(hasT?'':' Время не указано: взято 12:00, Луна приблизительная, асцендент не считается.')+'</div><div style="margin-top:6px;line-height:1.7">Солнце: <b>'+zs(o.sun)+'</b>'+(hasT?hs(o.sun):'')+'<br>Луна: <b>'+zs(o.moon)+'</b>'+(hasT?hs(o.moon):'');
+if(hasT&&o.asc!=null)h+='<br>Асцендент: <b>'+zs(o.asc)+'</b> · MC: <b>'+zs(o.mc)+'</b></div><div class="hs">'+[...Array(12)].map((_,i)=>'<span>'+(i+1)+': '+zs(o.asc+30*i)+'</span>').join('')+'</div>';
+else h+='</div>'+(hasT?'<div class="lg">Для асцендента и домов укажите место рождения (широта не выше 66°).</div>':'');
+bx.innerHTML=h;bx.style.display='block'}
+function calc(){
+const v=$('#bd').value;
+if(!v){ST=null;$('#now').innerHTML='';$('#ast').style.display='none';['wins','his','los'].forEach(i=>$('#'+i).innerHTML='<span class="past">Введите дату рождения</span>');draw();return}
+const [Y,Mo,D]=v.split('-').map(Number);const [hh,mi]=($('#bt').value||'12:00').split(':').map(Number),tzv=parseFloat($('#tz').value),tzb=isFinite(tzv)?tzv:-TZ/36e5;BL=Date.UTC(Y,Mo-1,D,hh,mi);Bu=BL-tzb*36e5;B=Bu-TZ;WV.forEach(w=>{if(w.m=='pl')w.nat=plon(w.pl,0)});
+const gla=parseFloat(String($('#la').value).replace(',','.')),glo=parseFloat(String($('#lo').value).replace(',','.'));GEO=$('#bt').value&&isFinite(gla)&&isFinite(glo)&&Math.abs(gla)<=66&&Math.abs(glo)<=180?{la:gla,lo:glo}:null;ASCn=GEO?ascL(Bu):0;
+WV.forEach(w=>{if(w.m=='hs'||w.m=='ph')w.off=!GEO;if(w.m=='day')w.off=!!GEO});
+const th=(+$('#thr').value||85)/100;
+const act=WV.filter(w=>w.w&&!w.off&&(w.m=='day'||w.P>0)),grid=act.filter(w=>w.m!='day'&&w.m!='hs'),N=Math.round(LIFE),S=new Float64Array(N+1);
+for(let i=0;i<=N;i++)S[i]=fs(grid,i);
+let mx=-1e9;for(let i=0;i<=N;i++)if(S[i]>mx)mx=S[i];
+const ti=(Date.now()-TZ-B)/DAY,Wd=150,hi=[],lo=[];
+for(let i=Wd;i<=N-Wd;i++){let a=true,c=true;for(let j=i-Wd;j<=i+Wd;j++){if(S[j]>S[i])a=false;if(S[j]<S[i])c=false;if(!a&&!c)break}if(a)hi.push(i);if(c)lo.push(i)}
+const cut=th*mx,wins=[];let s=-1;
+for(let i=0;i<=N+1;i++){const on=i<=N&&S[i]>=cut&&mx>0;if(on&&s<0)s=i;if(!on&&s>=0){let p=s;for(let j=s;j<i;j++)if(S[j]>S[p])p=j;wins.push([s,i-1,p]);s=-1}}
+ST={act,S,hi,lo,wins,ti,N,R:Math.max(1,Math.ceil(act.reduce((q,w)=>q+Math.abs(w.w),0)))};
+const row=(i,c)=>'<tr data-i="'+i+'" class="'+(i<ti?'past':'')+'"><td>'+fd(i)+'</td><td>'+(i/YRD).toFixed(1)+' л.</td><td class="'+c+'">'+S[i].toFixed(2)+'</td></tr>';
+const tb=(a,c)=>'<table><tr><th>дата</th><th>возраст</th><th>значение</th></tr>'+a.map(i=>row(i,c)).join('')+'</table>';
+const top=(a,k,d)=>a.slice().sort((x,y)=>d*(S[y]-S[x])).slice(0,k).sort((x,y)=>x-y);
+$('#his').innerHTML=hi.length?tb(top(hi,8,1),'hi'):'нет данных';
+$('#los').innerHTML=lo.length?tb(top(lo,8,-1),'lo'):'нет данных';
+const up=wins.filter(w=>w[1]>=ti).slice(0,6);
+$('#wins').innerHTML=up.length?'<table><tr><th>окно</th><th>пик</th><th>возраст</th></tr>'+up.map(w=>'<tr data-i="'+w[2]+'"><td>'+fd(w[0])+' – '+fd(w[1])+'</td><td>'+fd(w[2])+'</td><td>'+(w[2]/YRD).toFixed(1)+' л.</td></tr>').join('')+'</table>':'<span class="past">Ближайших окон при таком пороге нет</span>';
+const sv=fs(act,ti),sn=fs(act,ti+1);
+$('#now').innerHTML='<b>Сегодня:</b> '+fd(ti)+' · возраст '+(ti/YRD).toFixed(1)+' л. · Солнце: '+sunS(dt(ti))+' · Луна: '+moonP(ti)+' · кривая: '+sv.toFixed(2)+(sn>sv?' ↗ растёт':' ↘ снижается')+'<br>Эпоха по Штайнеру: 5-я постатлантическая (1413–3573), знак Рыб; эпоха Михаила с 1879.';
+showAst();draw()}
+let raf=0;function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+function clamp(){let s=V1-V0;if(s>LIFE)s=LIFE;if(V0<0)V0=0;V1=V0+s;if(V1>LIFE){V1=LIFE;V0=LIFE-s}}
+function zoomAt(f,tc){const sp=Math.min(LIFE,Math.max(1/1440/6,(V1-V0)*f)),rel=(tc-V0)/(V1-V0);V0=tc-rel*sp;V1=V0+sp;clamp();draw()}
+function setSpan(sp){if(sp=='all'){V0=0;V1=LIFE}else{sp=+sp;const c=ST&&ST.ti>=0&&ST.ti<=LIFE?ST.ti:(V0+V1)/2;V0=c-sp/2;V1=c+sp/2;clamp()}draw()}
+function render(){
+const cs=getComputedStyle(document.documentElement),gv=n=>cs.getPropertyValue(n).trim(),ink=gv('--ink'),ln=gv('--ln'),ax=gv('--ax'),mut=gv('--mut');
+const cv=$('#cv'),ov=$('#ov'),W=cv.parentNode.clientWidth,H=innerWidth<600?300:380,dpr=window.devicePixelRatio||1;
+cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';ov.width=W*dpr;ov.height=H*dpr;ov.style.width=W+'px';ov.style.height=H+'px';
+const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+const L=40,Rr=10,T=10,Bm=52,pw=W-L-Rr,ph=H-T-Bm,y0=T+ph/2;g.font='11px sans-serif';g.lineWidth=1;
+if(!ST){M=null;g.fillStyle=mut;g.fillText('Введите дату рождения, чтобы построить график',L,40);return}
+const R=ST.R,Y=v=>y0-v*(ph/2)/R,span=V1-V0,dpd=span/pw,act=ST.act,X=t=>L+(t-V0)/span*pw;
+M={L,pw,T,ph,Y,R,dpd,H,W};
+const sts=[1,5,15,30].map(x=>x/86400).concat([1,5,15,30].map(x=>x/1440),[1,3,6,12].map(x=>x/24),[1,2,5,10,30.4375,91.3125,182.625,365.25,730.5,1826.25,3652.5]);
+const step=sts.find(s=>span/s<=Math.max(3,pw/100))||3652.5;
+g.textAlign='center';
+for(let t=Math.ceil(V0/step)*step;t<=V1+1e-12;t+=step){const x=X(t);g.strokeStyle=ln;g.beginPath();g.moveTo(x,T);g.lineTo(x,T+ph);g.stroke();g.fillStyle=mut;const d=dt(t);
+g.fillText(step>=300?d.getUTCFullYear():step>=1?fd(t):step>=1/1440?pad(d.getUTCHours())+':'+pad(d.getUTCMinutes()):pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+':'+pad(d.getUTCSeconds()),x,H-Bm+14);
+g.fillText(step>=1?(t/YRD).toFixed(1)+' л.':fd(t),x,H-Bm+27)}
+g.fillText(step>=1?'дата / возраст':'время / дата',L+pw/2,H-6);
+g.textAlign='right';[-R,0,R].forEach(v=>{g.strokeStyle=v?ln:ax;g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.fillStyle=mut;g.fillText(v,L-6,Y(v)+4)});
+g.save();g.translate(11,y0);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText('материализм ← → духовность',0,0);g.restore();
+g.fillStyle='#1baf7a';g.globalAlpha=.22;ST.wins.forEach(w=>{const a=X(w[0]),b=X(w[1]+1);if(b>L&&a<L+pw)g.fillRect(Math.max(L,a),T,Math.max(1.5,Math.min(L+pw,b)-Math.max(L,a)),ph)});g.globalAlpha=1;
+g.save();g.beginPath();g.rect(L,T,pw,ph);g.clip();
+const pd=w=>w.m=='day'||w.m=='hs'?1:w.m=='moon'?w.P:w.P*YRD,un=act.filter(w=>pd(w)<5*dpd),res=act.filter(w=>pd(w)>=5*dpd);
+if(un.length){const K=dpd>3?40:8,G=.6180339887;g.fillStyle=ink;g.globalAlpha=.2;
+for(let c=0;c<pw;c++){let mn=1e9,mx=-1e9;for(let k=0;k<K;k++){let q=k*G+c*.137;q-=Math.floor(q);const s=fs(act,V0+(c+q)*dpd);if(s<mn)mn=s;if(s>mx)mx=s}g.fillRect(L+c,Y(mx),1,Math.max(1,Y(mn)-Y(mx)))}g.globalAlpha=1}
+g.beginPath();g.strokeStyle=ink;g.lineWidth=2;g.lineJoin='round';const N=pw*2;
+for(let i=0;i<=N;i++){const px=L+i/2,py=Y(fs(res,V0+i/N*span));i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();
+if(span>200){const dot=(i,c)=>{if(i<V0||i>V1)return;g.beginPath();g.fillStyle=c;g.arc(X(i),Y(ST.S[i]),3,0,TP);g.fill()};
+const top=(a,k,d)=>a.slice().sort((x,y)=>d*(ST.S[y]-ST.S[x])).slice(0,k);top(ST.hi,8,1).forEach(i=>dot(i,'#1baf7a'));top(ST.lo,8,-1).forEach(i=>dot(i,'#e34948'))}
+if(ST.ti>=V0&&ST.ti<=V1){g.strokeStyle=ink;g.setLineDash([4,3]);g.beginPath();g.moveTo(X(ST.ti),T);g.lineTo(X(ST.ti),T+ph);g.stroke();g.setLineDash([])}
+g.restore()}
+const ov=$('#ov'),tip=$('#tip');
+function hover(e){
+const o=ov.getContext('2d'),dpr=window.devicePixelRatio||1;o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,ov.width,ov.height);
+if(!ST||!M){tip.style.display='none';return}
+const r=ov.getBoundingClientRect(),x=e.clientX-r.left;
+if(x<M.L||x>M.L+M.pw){tip.style.display='none';return}
+const t=V0+(x-M.L)*M.dpd,s=fs(ST.act,t),cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim();
+o.strokeStyle=ink;o.globalAlpha=.5;o.setLineDash([3,3]);o.beginPath();o.moveTo(x,M.T);o.lineTo(x,M.T+M.ph);o.stroke();o.setLineDash([]);o.globalAlpha=1;
+o.beginPath();o.fillStyle=ink;o.arc(x,M.Y(s),4,0,TP);o.fill();
+tip.innerHTML='<b>'+ft(t)+'</b><br>Солнце: '+sunS(dt(t))+' · Луна: '+moonP(t)+'<br>возраст: '+(t/YRD).toFixed(3)+' л. ('+t.toFixed(3)+' дн.)<br>сумма: <b>'+s.toFixed(3)+'</b> ('+(s>0?'ближе к духу':s<0?'ближе к материи':'нейтрально')+')<br>'+ST.act.map(w=>w.n+': '+cw(w,t).toFixed(3)).join('<br>');
+tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;
+tip.style.left=Math.min(Math.max(0,x+14),M.W-tw)+'px';tip.style.top=Math.max(0,Math.min(e.clientY-r.top+14,M.H-th))+'px'}
+const PT=new Map();let pz=null,mv=0;
+const pinchD=()=>{const a=[...PT.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1},midX=()=>{const a=[...PT.values()];return(a[0].x+a[1].x)/2};
+ov.addEventListener('pointerdown',e=>{if(!M)return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{ov.setPointerCapture(e.pointerId)}catch(_){}mv=0;
+if(PT.size==1)drag={x:e.clientX,a:V0,b:V1};else if(PT.size==2){drag=null;const r=ov.getBoundingClientRect();pz={d:pinchD(),a:V0,b:V1,tc:V0+(midX()-r.left-M.L)*M.dpd}}});
+ov.addEventListener('pointermove',e=>{if(!M)return;const p=PT.get(e.pointerId);
+if(p){mv+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;
+if(PT.size==2&&pz){const r=ov.getBoundingClientRect(),sp=Math.min(LIFE,Math.max(1/8640,(pz.b-pz.a)*pz.d/pinchD())),rel=Math.min(1,Math.max(0,(midX()-r.left-M.L)/M.pw));V0=pz.tc-rel*sp;V1=V0+sp;clamp();draw();tip.style.display='none'}
+else if(drag){const d=-(e.clientX-drag.x)*M.dpd;V0=drag.a+d;V1=drag.b+d;clamp();draw();tip.style.display='none'}}
+else hover(e)});
+const endP=e=>{const had=PT.has(e.pointerId);PT.delete(e.pointerId);pz=null;
+if(had&&PT.size==0&&e.type=='pointerup'&&mv<8&&e.pointerType!='mouse')hover(e);
+const a=[...PT.values()];drag=a.length==1?{x:a[0].x,a:V0,b:V1}:null};
+['pointerup','pointercancel'].forEach(n=>ov.addEventListener(n,endP));
+ov.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'&&!drag)tip.style.display='none'});
+ov.addEventListener('wheel',e=>{if(!M)return;e.preventDefault();const r=ov.getBoundingClientRect();zoomAt(e.deltaY<0?.8:1.25,V0+(e.clientX-r.left-M.L)*M.dpd)},{passive:false});
+ov.addEventListener('dblclick',()=>setSpan('all'));
+$('#zi').onclick=()=>zoomAt(.5,(V0+V1)/2);$('#zo').onclick=()=>zoomAt(2,(V0+V1)/2);
+document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>setSpan(b.dataset.sp));
+document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr){const i=+tr.dataset.i;V0=i-45;V1=i+45;clamp();draw();$('#cw').scrollIntoView({block:'nearest',behavior:'smooth'})}});
+const FL=['bd','bt','tz','la','lo','pl'],CT='Ереван,40.18,44.51,4;Гюмри,40.79,43.85,4;Ванадзор,40.81,44.49,4;Тбилиси,41.72,44.79,4;Баку,40.41,49.87,4;Москва,55.76,37.62,3;Санкт-Петербург,59.93,30.34,3;Краснодар,45.04,38.98,3;Ростов-на-Дону,47.24,39.71,3;Сочи,43.60,39.73,3;Казань,55.80,49.11,3;Самара,53.20,50.15,4;Екатеринбург,56.84,60.60,5;Новосибирск,55.03,82.92,7;Красноярск,56.01,92.85,7;Владивосток,43.12,131.89,10;Киев,50.45,30.52,2;Минск,53.90,27.57,3;Кишинёв,47.01,28.86,2;Рига,56.95,24.11,2;Вильнюс,54.69,25.28,2;Таллин,59.44,24.75,2;Ташкент,41.30,69.24,5;Алматы,43.24,76.89,5;Бишкек,42.87,74.59,6;Стамбул,41.01,28.98,3;Тегеран,35.69,51.39,3.5;Бейрут,33.89,35.50,2;Дубай,25.20,55.27,4;Афины,37.98,23.73,2;Париж,48.86,2.35,1;Берлин,52.52,13.40,1;Лондон,51.51,-0.13,0;Рим,41.90,12.50,1;Нью-Йорк,40.71,-74.01,-5;Лос-Анджелес,34.05,-118.24,-8;Глендейл (США),34.14,-118.26,-8'.split(';').map(s=>s.split(','));
+CT.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c[0];$('#pl').appendChild(o)});
+const gm=()=>{const la=$('#la').value.trim(),lo=$('#lo').value.trim(),c=CT[$('#pl').value];$('#gm').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(la&&lo?la+','+lo:c?c[0]:'')};
+const savF=()=>{try{localStorage.setItem('wd',JSON.stringify(FL.map(k=>$('#'+k).value)))}catch(_){}};
+const hf=k=>()=>{if(k=='pl'){const c=CT[$('#pl').value];if(c){$('#la').value=c[1];$('#lo').value=c[2];$('#tz').value=c[3]}}
+if(k=='la'){const v=$('#la').value.trim(),p=v.split(/[;, ]+/);if(/[; ]/.test(v)&&p.length==2&&isFinite(p[0])&&isFinite(p[1])){$('#la').value=p[0];$('#lo').value=p[1]}}
+if(k=='bd'){V0=0;V1=LIFE}savF();gm();calc()};
+FL.forEach(k=>$('#'+k).addEventListener('input',hf(k)));$('#pl').addEventListener('change',hf('pl'));$('#thr').addEventListener('input',calc);
+addEventListener('resize',draw);try{const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?mq.addEventListener('change',draw):mq.addListener(draw)}catch(_){}
+try{const a=JSON.parse(localStorage.getItem('wd')||'null');if(a)FL.forEach((k,i)=>{if(a[i]!=null)$('#'+k).value=a[i]});else{const o=localStorage.getItem('bd');if(o)$('#bd').value=o}}catch(_){}gm();
+calc();
+</script></body></html>
